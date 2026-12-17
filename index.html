@@ -75,16 +75,18 @@
 
   <footer><a class="logo" href="#home">LUXE<span>TIME</span></a><span>© 2026 LUXETIME. ALL RIGHTS RESERVED.</span><a href="#home">BACK TO TOP ↑</a></footer>
 
-  <div class="modal hidden" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="modal cart-modal hidden" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
     <div class="modal-backdrop" data-close="cart"></div>
-    <div class="cart-box">
-      <button id="closeCart" class="close" aria-label="Tutup">×</button>
-      <p class="eyebrow dark-eyebrow">YOUR SELECTION</p><h2 id="cartTitle">Keranjang Anda</h2>
+    <aside class="cart-box">
+      <div class="cart-topline"><div><p class="eyebrow dark-eyebrow">LUXETIME PRIVATE SELECTION</p><h2 id="cartTitle">Your Garage<span>.</span></h2><p class="cart-subtitle">Koleksi pilihan Anda, dalam satu tempat.</p></div><button id="closeCart" class="cart-close" aria-label="Tutup keranjang">×</button></div>
+      <div class="cart-list-heading"><span>PILIHAN ANDA</span><span id="cartCountLabel">0 ITEM</span></div>
       <div id="cartItems" class="cart-items"></div>
-      <div class="cart-summary"><span>ESTIMASI TOTAL</span><strong id="cartTotal">Rp 0</strong></div>
-      <button id="checkoutCart" class="button button-gold button-full" type="button">LANJUTKAN VIA WHATSAPP ↗</button>
-      <p class="cart-note">Harga dan ketersediaan akan dikonfirmasi oleh tim LUXETIME.</p>
-    </div>
+      <div class="cart-bottom">
+        <div class="cart-summary"><span>ESTIMASI TOTAL</span><strong id="cartTotal">Rp 0</strong></div>
+        <button id="checkoutCart" class="button button-gold button-full" type="button"><span>KONFIRMASI VIA WHATSAPP</span><span>↗</span></button>
+        <div class="cart-assurance"><span>✦</span><p>Personal concierge LUXETIME akan membantu konfirmasi harga, ketersediaan, dan proses pembelian Anda.</p></div>
+      </div>
+    </aside>
   </div>
 
   <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
