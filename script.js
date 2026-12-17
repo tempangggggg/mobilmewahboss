@@ -1,214 +1,128 @@
+// Supabase project configuration (publishable/anon key is intended for browser use).
+const SUPABASE_URL = "https://ryecmhooslhowtkxbzmt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_f-fkye415kKxRpifhrUraQ_N4r1WSqT";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// SUPABASE CONFIGURATION
-const SUPABASE_URL =
-"https://ryecmhooslhowtkxbzmt.supabase.co";
+// Nomor WhatsApp resmi LUXETIME digunakan konsisten untuk semua tombol kontak.
+const WHATSAPP_NUMBER = "6283197668576";
 
-const SUPABASE_KEY =
-"sb_publishable_f-fkye415kKxRpifhrUraQ_N4r1WSqT";
-
-const db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
-// DATA MOBIL
 const cars = [
-    {
-        name: "Porsche 911 Carrera",
-        price: "Rp 4.850.000.000",
-        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
-    },
-    {
-        name: "Mercedes Benz G63",
-        price: "Rp 7.250.000.000",
-        image: "https://images.unsplash.com/photo-1520031441872-265e4ff70366?w=800"
-    },
-    {
-        name: "Lamborghini Huracan",
-        price: "Rp 11.200.000.000",
-        image: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?w=800"
-    },
-    {
-        name: "BMW i7",
-        price: "Rp 3.350.000.000",
-        image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=800"
-    },
-    {
-        name: "Range Rover Sport",
-        price: "Rp 4.650.000.000",
-        image: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=800"
-    },
-    {
-        name: "Ferrari Roma",
-        price: "Rp 8.900.000.000",
-        image: "https://images.unsplash.com/photo-1592198084033-a53d7f5f3e2e?w=800"
-    }
+  {name:"Porsche 911 Carrera",price:"Rp 4.850.000.000",type:"SPORTS CAR",image:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85",description:"Ikon sports car dengan karakter performa, desain abadi, dan pengalaman berkendara yang presisi."},
+  {name:"Mercedes-Benz G63",price:"Rp 7.250.000.000",type:"LUXURY SUV",image:"https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1000&q=85",description:"SUV berkarakter kuat yang memadukan kemewahan, kenyamanan, dan kemampuan di berbagai medan."},
+  {name:"Lamborghini Huracán",price:"Rp 11.200.000.000",type:"SUPERCAR",image:"https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=1000&q=85",description:"Supercar dengan desain dramatis dan karakter performa yang dirancang untuk mencuri perhatian."},
+  {name:"BMW i7",price:"Rp 3.350.000.000",type:"ELECTRIC LUXURY",image:"https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1000&q=85",description:"Kemewahan modern dengan teknologi elektrifikasi dan kenyamanan kabin kelas atas."},
+  {name:"Range Rover Sport",price:"Rp 4.650.000.000",type:"LUXURY SUV",image:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1000&q=85",description:"Perpaduan desain elegan, kenyamanan premium, dan kemampuan SUV serbaguna."},
+  {name:"Ferrari Roma",price:"Rp 8.900.000.000",type:"GRAND TOURER",image:"https://images.unsplash.com/photo-1592198084033-a53d7f5f3e2e?auto=format&fit=crop&w=1000&q=85",description:"Grand tourer dengan garis desain elegan dan jiwa performa khas Ferrari."}
 ];
 
-// MENAMPILKAN MOBIL
-const carGrid = document.getElementById("carGrid");
-
-function displayCars(data) {
-    carGrid.innerHTML = "";
-
-    data.forEach(car => {
-        carGrid.innerHTML += `
-            <div class="car-card">
-                <img src="${car.image}" alt="${car.name}">
-
-                <div class="car-info">
-                    <h3>${car.name}</h3>
-                    <p>${car.price}</p>
-
-                    <button onclick="buyCar('${car.name}')">
-                        DETAIL / BELI
-                    </button>
-                </div>
-            </div>
-        `;
-    });
+const carGrid=document.getElementById("carGrid");
+const carCount=document.getElementById("carCount");
+function displayCars(list){
+  carCount.textContent=list.length+" VEHICLES";
+  if(!list.length){carGrid.innerHTML='<p class="empty-state">Mobil tidak ditemukan. Coba kata kunci lain.</p>';return;}
+  carGrid.innerHTML=list.map((car)=>`
+    <article class="car-card">
+      <img src="${car.image}" alt="${car.name}" loading="lazy">
+      <div class="car-info"><span class="car-type">${car.type}</span><h3>${car.name}</h3><p class="price">${car.price}</p>
+      <button type="button" data-car="${car.name}">VIEW DETAILS ↗</button></div>
+    </article>`).join("");
 }
-
 displayCars(cars);
 
-// PENCARIAN MOBIL
-document.getElementById("searchInput")
-.addEventListener("input", function() {
-
-    const keyword = this.value.toLowerCase();
-
-    const filtered = cars.filter(car =>
-        car.name.toLowerCase().includes(keyword)
-    );
-
-    displayCars(filtered);
+document.getElementById("searchInput").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();
+  displayCars(cars.filter(car=>(car.name+" "+car.type).toLowerCase().includes(q)));
 });
 
-// WHATSAPP PEMBELIAN
-function buyCar(name) {
-    const message = encodeURIComponent(
-        "Halo LUXETIME, saya tertarik membeli " + name
-    );
+const detailModal=document.getElementById("detailModal");
+carGrid.addEventListener("click",e=>{
+  const button=e.target.closest("button[data-car]");
+  if(!button)return;
+  const car=cars.find(item=>item.name===button.dataset.car);
+  if(!car)return;
+  document.getElementById("detailImage").src=car.image;
+  document.getElementById("detailImage").alt=car.name;
+  document.getElementById("detailTitle").textContent=car.name;
+  document.getElementById("detailPrice").textContent=car.price;
+  document.getElementById("detailDescription").textContent=car.description;
+  const message=encodeURIComponent("Halo LUXETIME, saya tertarik dengan "+car.name+". Mohon informasi lebih lanjut.");
+  document.getElementById("detailBuy").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+message;
+  detailModal.classList.remove("hidden");
+});
+function closeDetail(){detailModal.classList.add("hidden");}
+document.getElementById("closeDetail").addEventListener("click",closeDetail);
 
-    window.open(
-        "https://wa.me/6281234567890?text=" + message,
-        "_blank"
-    );
+const authModal=document.getElementById("authModal");
+const authMessage=document.getElementById("authMessage");
+let mode="login";
+function openAuth(){authMessage.textContent="";authModal.classList.remove("hidden");}
+function closeAuth(){authModal.classList.add("hidden");}
+document.getElementById("loginOpen").addEventListener("click",openAuth);
+document.getElementById("closeAuth").addEventListener("click",closeAuth);
+document.getElementById("switchAuth").addEventListener("click",()=>{
+  mode=mode==="login"?"signup":"login";
+  document.getElementById("authTitle").textContent=mode==="login"?"Welcome back.":"Create your account.";
+  document.getElementById("authIntro").textContent=mode==="login"?"Masuk untuk melanjutkan pengalaman Anda.":"Daftar untuk menikmati pengalaman LUXETIME.";
+  document.getElementById("authSubmit").textContent=mode==="login"?"LOGIN":"REGISTER";
+  document.getElementById("authPassword").autocomplete=mode==="login"?"current-password":"new-password";
+  document.getElementById("switchAuth").textContent=mode==="login"?"Daftar sekarang":"Login";
+  authMessage.textContent="";
+});
+
+document.getElementById("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
+  const submit=document.getElementById("authSubmit");
+  submit.disabled=true;submit.textContent="PLEASE WAIT...";authMessage.textContent="";
+  try{
+    const result=mode==="login"
+      ?await db.auth.signInWithPassword({email,password})
+      :await db.auth.signUp({email,password});
+    if(result.error)throw result.error;
+    if(mode==="signup"&&!result.data.session){
+      authMessage.style.color="#28734b";
+      authMessage.textContent="Pendaftaran berhasil. Silakan cek email untuk verifikasi akun.";
+    }else{
+      authMessage.style.color="#28734b";authMessage.textContent="Berhasil masuk!";
+      setTimeout(closeAuth,700);
+    }
+  }catch(error){
+    authMessage.style.color="#9b3e32";
+    authMessage.textContent=error.message||"Terjadi kesalahan. Silakan coba lagi.";
+  }finally{
+    submit.disabled=false;submit.textContent=mode==="login"?"LOGIN":"REGISTER";
+  }
+});
+
+function renderAccount(user){
+  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email||"";
+  const userLabel=document.getElementById("authUser");
+  const loginButton=document.getElementById("loginOpen");
+  const logoutButton=document.getElementById("logoutButton");
+  userLabel.textContent=user?"Hi, "+name:"";
+  userLabel.hidden=!user;loginButton.hidden=!!user;logoutButton.hidden=!user;
 }
-
-// LOGIN MODAL
-const modal = document.getElementById("authModal");
-
-document.getElementById("loginOpen")
-.addEventListener("click", () => {
-    modal.classList.remove("hidden");
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  const button=document.getElementById("logoutButton");
+  button.disabled=true;
+  const {error}=await db.auth.signOut();
+  if(error){alert("Gagal logout: "+error.message);button.disabled=false;return;}
+  renderAccount(null);button.disabled=false;
 });
-
-document.getElementById("closeAuth")
-.addEventListener("click", () => {
-    modal.classList.add("hidden");
+db.auth.getSession().then(({data,error})=>{
+  if(error){console.error("Gagal memeriksa sesi:",error);return;}
+  renderAccount(data.session?.user||null);
 });
+db.auth.onAuthStateChange((_event,session)=>renderAccount(session?.user||null));
 
-// LOGIN / REGISTER
-let mode = "login";
-
-document.getElementById("switchAuth")
-.addEventListener("click", function() {
-
-    mode = mode === "login" ? "signup" : "login";
-
-    document.getElementById("authTitle").textContent =
-        mode === "login" ? "WELCOME BACK" : "CREATE ACCOUNT";
-
-    document.getElementById("authSubmit").textContent =
-        mode === "login" ? "LOGIN" : "REGISTER";
-
-    this.textContent =
-        mode === "login" ? "Daftar" : "Login";
+document.querySelectorAll("[data-close='auth']").forEach(el=>el.addEventListener("click",closeAuth));
+document.querySelectorAll("[data-close='detail']").forEach(el=>el.addEventListener("click",closeDetail));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();closeDetail();}});
+const menuToggle=document.getElementById("menuToggle");
+const mainNav=document.getElementById("mainNav");
+menuToggle.addEventListener("click",()=>{
+  const open=mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded",String(open));
 });
-
-// PROSES AUTENTIKASI
-document.getElementById("authForm")
-.addEventListener("submit", async function(e) {
-
-    e.preventDefault();
-
-    const email =
-        document.getElementById("authEmail").value;
-
-    const password =
-        document.getElementById("authPassword").value;
-
-    const message =
-        document.getElementById("authMessage");
-
-    const button =
-        document.getElementById("authSubmit");
-
-    button.disabled = true;
-    message.textContent = "Memproses...";
-
-    try {
-
-        let result;
-
-        if (mode === "login") {
-
-            result = await db.auth.signInWithPassword({
-                email,
-                password
-            });
-
-        } else {
-
-            result = await db.auth.signUp({
-                email,
-                password
-            });
-
-        }
-
-        if (result.error) {
-            throw result.error;
-        }
-
-        if (mode === "signup" && !result.data.session) {
-            message.textContent =
-                "Pendaftaran berhasil. Silakan cek email untuk verifikasi.";
-        } else {
-            message.textContent =
-                "Berhasil masuk ke LUXETIME!";
-
-            modal.classList.add("hidden");
-            alert("Selamat datang di LUXETIME!");
-        }
-
-    } catch (error) {
-
-        message.textContent = error.message;
-
-    } finally {
-        button.disabled = false;
-    }
-});
-
-// CEK SESSION
-async function checkLogin() {
-
-    const { data, error } =
-        await db.auth.getSession();
-
-    if (error) {
-        console.error(error);
-        return;
-    }
-
-    if (data.session) {
-        console.log(
-            "Login sebagai:",
-            data.session.user.email
-        );
-    }
-}
-
-checkLogin();
+mainNav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{mainNav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");}));
