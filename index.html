@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXETIME | Luxury Cars</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header>
+    <div class="logo">LUXE<span>TIME</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button id="loginOpen">LOGIN</button>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p>WELCOME TO LUXETIME</p>
+        <h1>DRIVE THE<br><span>EXTRAORDINARY</span></h1>
+        <p>Discover the world's finest luxury automobiles.</p>
+        <a href="#collection" class="btn">EXPLORE COLLECTION</a>
+    </div>
+</section>
+
+<section id="collection" class="collection">
+    <h2>OUR COLLECTION</h2>
+    <p class="subtitle">Discover exceptional automotive masterpieces.</p>
+
+    <input type="text" id="searchInput"
+        placeholder="Cari mobil mewah...">
+
+    <div class="car-grid" id="carGrid"></div>
+</section>
+
+<section id="about" class="about">
+    <h2>MORE THAN A CAR</h2>
+    <p>
+        LUXETIME menghadirkan koleksi mobil mewah
+        dengan kualitas premium dan pengalaman eksklusif.
+    </p>
+</section>
+
+<section id="contact" class="contact">
+    <h2>CONTACT US</h2>
+    <p>Temukan mobil impianmu bersama LUXETIME.</p>
+    <a href="https://wa.me/6281234567890" class="btn">
+        CONTACT CONCIERGE
+    </a>
+</section>
+
+<footer>
+    © 2026 LUXETIME. ALL RIGHTS RESERVED.
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal hidden" id="authModal">
+    <div class="modal-box">
+        <button id="closeAuth" class="close">×</button>
+
+        <h2 id="authTitle">WELCOME BACK</h2>
+
+        <form id="authForm">
+            <input type="email" id="authEmail"
+                placeholder="Email" required>
+
+            <input type="password" id="authPassword"
+                placeholder="Password" required minlength="6">
+
+            <button type="submit" id="authSubmit">
+                LOGIN
+            </button>
+        </form>
+
+        <p id="authMessage"></p>
+
+        <p id="authSwitch">
+            Belum punya akun?
+            <button id="switchAuth" type="button">Daftar</button>
+        </p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

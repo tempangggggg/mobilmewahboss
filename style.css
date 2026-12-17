@@ -1,0 +1,276 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080a0d;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    height: 85px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8%;
+    background: #101216;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #c9a66b;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+nav a:hover {
+    color: #c9a66b;
+}
+
+button, .btn {
+    background: #c9a66b;
+    border: none;
+    color: black;
+    padding: 13px 25px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 8%;
+    background:
+      linear-gradient(90deg, #050608 5%, #050608aa 60%, transparent),
+      url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=85")
+      center/cover;
+}
+
+.hero-content p {
+    color: #c9a66b;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 80px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #c9a66b;
+}
+
+.hero .btn {
+    display: inline-block;
+    margin-top: 30px;
+}
+
+.collection {
+    padding: 100px 8%;
+    background: #f3f1ec;
+    color: #111;
+    text-align: center;
+}
+
+.collection h2 {
+    font-size: 40px;
+    font-family: Georgia, serif;
+}
+
+.subtitle {
+    color: #777;
+    margin: 15px 0 30px;
+}
+
+#searchInput {
+    padding: 15px;
+    width: min(100%, 400px);
+    border: 1px solid #ccc;
+    margin-bottom: 40px;
+}
+
+.car-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    text-align: left;
+}
+
+.car-card {
+    background: white;
+    box-shadow: 0 5px 20px #0001;
+    transition: .3s;
+}
+
+.car-card:hover {
+    transform: translateY(-8px);
+}
+
+.car-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.car-info {
+    padding: 20px;
+}
+
+.car-info h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.car-info p {
+    color: #777;
+    margin: 8px 0;
+}
+
+.car-info button {
+    margin-top: 15px;
+}
+
+.about, .contact {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.about h2, .contact h2 {
+    color: #c9a66b;
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.about p, .contact p {
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.contact .btn {
+    display: inline-block;
+    margin-top: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #101216;
+    color: #888;
+}
+
+/* LOGIN */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: #000d;
+    display: grid;
+    place-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.modal-box {
+    position: relative;
+    background: #f5f3ee;
+    color: #111;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-box h2 {
+    margin-bottom: 25px;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+}
+
+.modal-box form button {
+    width: 100%;
+}
+
+.close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    font-size: 25px;
+}
+
+#authMessage {
+    margin-top: 15px;
+    font-size: 12px;
+    color: #a33;
+}
+
+#authSwitch {
+    margin-top: 20px;
+}
+
+#authSwitch button {
+    padding: 5px;
+    background: none;
+    color: #987747;
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 15px;
+        height: auto;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .car-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 550px;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+    }
+}
