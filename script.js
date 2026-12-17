@@ -24,7 +24,7 @@ function displayCars(list){
     <article class="car-card">
       <img src="${car.image}" alt="${car.name}" loading="lazy">
       <div class="car-info"><span class="car-type">${car.type}</span><h3>${car.name}</h3><p class="price">${car.price}</p>
-      <button type="button" data-car="${car.name}">VIEW DETAILS ↗</button></div>
+      <div class="car-actions"><button type="button" data-car="${car.name}">VIEW DETAILS ↗</button><button type="button" class="add-cart" data-add-cart="${car.name}">+ KERANJANG</button></div></div>
     </article>`).join("");
 }
 displayCars(cars);
@@ -52,7 +52,72 @@ carGrid.addEventListener("click",e=>{
 function closeDetail(){detailModal.classList.add("hidden");}
 document.getElementById("closeDetail").addEventListener("click",closeDetail);
 
-const authModal=document.getElementById("authModal");
+
+// KERANJANG BELANJA: disimpan di browser agar tetap ada setelah halaman di-refresh.
+const CART_STORAGE_KEY="luxetime_cart_v1";
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem(CART_STORAGE_KEY)||"[]");if(!Array.isArray(cart))cart=[];}catch{cart=[];}
+const cartModal=document.getElementById("cartModal");
+const cartItems=document.getElementById("cartItems");
+const cartCount=document.getElementById("cartCount");
+const cartTotal=document.getElementById("cartTotal");
+const rupiah=value=>"Rp "+Math.round(value).toLocaleString("id-ID");
+function saveCart(){localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart));renderCart();}
+function renderCart(){
+  const count=cart.reduce((sum,item)=>sum+item.quantity,0);
+  cartCount.textContent=count;
+  if(!cart.length){cartItems.innerHTML='<p class="cart-empty">Keranjang masih kosong. Tambahkan mobil dari koleksi kami.</p>';}
+  else{
+    cartItems.innerHTML=cart.map(item=>{
+      const car=cars.find(c=>c.name===item.name);
+      if(!car)return "";
+      const price=Number(car.price.replace(/[^0-9]/g,""));
+      return `<div class="cart-row">
+        <img src="${car.image}" alt="${car.name}">
+        <div class="cart-row-info"><strong>${car.name}</strong><span>${car.price}</span>
+          <div class="quantity-controls"><button type="button" data-qty="-1" data-name="${car.name}" aria-label="Kurangi jumlah">−</button><b>${item.quantity}</b><button type="button" data-qty="1" data-name="${car.name}" aria-label="Tambah jumlah">+</button><button type="button" class="remove-item" data-remove="${car.name}">HAPUS</button></div>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  const total=cart.reduce((sum,item)=>{const car=cars.find(c=>c.name===item.name);return sum+(car?Number(car.price.replace(/[^0-9]/g,""))*item.quantity:0);},0);
+  cartTotal.textContent=rupiah(total);
+  document.getElementById("checkoutCart").disabled=!cart.length;
+}
+function addToCart(name){
+  const found=cart.find(item=>item.name===name);
+  if(found)found.quantity+=1;else cart.push({name,quantity:1});
+  saveCart();
+  const oldText=document.querySelector('[data-add-cart="'+CSS.escape(name)+'"]');
+  if(oldText){const original=oldText.textContent;oldText.textContent="✓ DITAMBAHKAN";setTimeout(()=>{oldText.textContent=original;},1300);}
+}
+carGrid.addEventListener("click",e=>{
+  const addButton=e.target.closest("[data-add-cart]");
+  if(addButton){addToCart(addButton.dataset.addCart);return;}
+});
+document.getElementById("cartOpen").addEventListener("click",()=>{renderCart();cartModal.classList.remove("hidden");});
+function closeCart(){cartModal.classList.add("hidden");}
+document.getElementById("closeCart").addEventListener("click",closeCart);
+document.querySelectorAll("[data-close='cart']").forEach(el=>el.addEventListener("click",closeCart));
+cartItems.addEventListener("click",e=>{
+  const qty=e.target.closest("[data-qty]");
+  const remove=e.target.closest("[data-remove]");
+  if(qty){
+    const item=cart.find(row=>row.name===qty.dataset.name);
+    if(item){item.quantity+=Number(qty.dataset.qty);if(item.quantity<=0)cart=cart.filter(row=>row.name!==item.name);saveCart();}
+  }
+  if(remove){cart=cart.filter(row=>row.name!==remove.dataset.remove);saveCart();}
+});
+document.getElementById("checkoutCart").addEventListener("click",()=>{
+  if(!cart.length)return;
+  const lines=cart.map(item=>{const car=cars.find(c=>c.name===item.name);return car? "- "+car.name+" x"+item.quantity+" ("+car.price+")":"";}).filter(Boolean);
+  const total=cart.reduce((sum,item)=>{const car=cars.find(c=>c.name===item.name);return sum+(car?Number(car.price.replace(/[^0-9]/g,""))*item.quantity:0);},0);
+  const message=encodeURIComponent("Halo LUXETIME, saya ingin menanyakan mobil berikut:\n"+lines.join("\n")+"\nEstimasi total: "+rupiah(total)+"\nMohon informasi ketersediaan dan proses selanjutnya.");
+  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank","noopener");
+});
+renderCart();
+
+\nconst authModal=document.getElementById("authModal");
 const authMessage=document.getElementById("authMessage");
 let mode="login";
 function openAuth(){authMessage.textContent="";authModal.classList.remove("hidden");}
