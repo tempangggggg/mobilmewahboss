@@ -245,14 +245,6 @@ ordersBody.addEventListener("change",async event=>{
   await loadAdminOrders();
 });
 
-function renderAccount(user){
-  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email||"";
-  const userLabel=document.getElementById("authUser");
-  const loginButton=document.getElementById("loginOpen");
-  const logoutButton=document.getElementById("logoutButton");
-  userLabel.textContent=user?"Hi, "+name:"";
-  userLabel.hidden=!user;loginButton.hidden=!!user;logoutButton.hidden=!user;
-}
 document.getElementById("logoutButton").addEventListener("click",async()=>{
   const button=document.getElementById("logoutButton");
   button.disabled=true;
