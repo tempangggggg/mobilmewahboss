@@ -24,6 +24,7 @@
       <span id="authUser" class="auth-user" hidden></span>
       <button id="loginOpen" class="button button-outline">LOGIN</button>
       <button id="logoutButton" class="button button-gold" hidden>LOGOUT</button>
+      <button id="adminOpen" class="button button-gold admin-open" hidden>ADMIN</button>
     </div>
   </header>
 
@@ -81,6 +82,14 @@
       <div class="cart-topline"><div><p class="eyebrow dark-eyebrow">LUXETIME PRIVATE SELECTION</p><h2 id="cartTitle">Your Garage<span>.</span></h2><p class="cart-subtitle">Koleksi pilihan Anda, dalam satu tempat.</p></div><button id="closeCart" class="cart-close" aria-label="Tutup keranjang">×</button></div>
       <div class="cart-list-heading"><span>PILIHAN ANDA</span><span id="cartCountLabel">0 ITEM</span></div>
       <div id="cartItems" class="cart-items"></div>
+      <div class="checkout-customer">
+        <p class="checkout-label">DETAIL PEMESAN</p>
+        <label for="orderCustomerName">Nama lengkap</label>
+        <input id="orderCustomerName" type="text" placeholder="Nama penerima pesanan" autocomplete="name">
+        <label for="orderCustomerPhone">Nomor WhatsApp</label>
+        <input id="orderCustomerPhone" type="tel" placeholder="Contoh: 081234567890" autocomplete="tel">
+        <p id="orderMessage" role="status" aria-live="polite"></p>
+      </div>
       <div class="cart-bottom">
         <div class="cart-summary"><span>ESTIMASI TOTAL</span><strong id="cartTotal">Rp 0</strong></div>
         <button id="checkoutCart" class="button button-gold button-full" type="button"><span>KONFIRMASI VIA WHATSAPP</span><span>↗</span></button>
@@ -114,6 +123,17 @@
       <div class="detail-copy"><p class="eyebrow dark-eyebrow">LUXETIME SELECTION</p><h2 id="detailTitle"></h2><p id="detailPrice" class="detail-price"></p><p id="detailDescription"></p><a id="detailBuy" class="button button-gold" href="#" target="_blank" rel="noopener">TANYAKAN MOBIL INI ↗</a></div>
     </div>
   </div>
+  <div class="modal hidden admin-modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-backdrop" data-close="admin"></div>
+    <section class="admin-panel">
+      <div class="admin-heading"><div><p class="eyebrow dark-eyebrow">LUXETIME MANAGEMENT</p><h2 id="adminTitle">Admin Dashboard<span>.</span></h2><p>Kelola pesanan pelanggan LUXETIME.</p></div><button id="closeAdmin" class="cart-close" aria-label="Tutup dashboard">×</button></div>
+      <p id="adminMessage" role="status" aria-live="polite"></p>
+      <div class="admin-stats"><article><span>TOTAL PESANAN</span><strong id="statOrders">0</strong></article><article><span>MENUNGGU</span><strong id="statPending">0</strong></article><article><span>NILAI PESANAN</span><strong id="statRevenue">Rp 0</strong></article></div>
+      <div class="admin-table-wrap"><table class="orders-table"><thead><tr><th>TANGGAL</th><th>PELANGGAN</th><th>DETAIL PESANAN</th><th>TOTAL</th><th>STATUS</th></tr></thead><tbody id="ordersBody"><tr><td colspan="5">Memuat pesanan...</td></tr></tbody></table></div>
+      <p class="admin-footnote">Data pesanan tersimpan di Supabase. Ubah status melalui pilihan pada kolom status.</p>
+    </section>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
