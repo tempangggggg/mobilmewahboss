@@ -66,6 +66,8 @@ function saveCart(){localStorage.setItem(CART_STORAGE_KEY,JSON.stringify(cart));
 function renderCart(){
   const count=cart.reduce((sum,item)=>sum+item.quantity,0);
   cartCount.textContent=count;
+  const countLabel=document.getElementById("cartCountLabel");
+  if(countLabel)countLabel.textContent=count+" ITEM"+(count===1?"":"S");
   if(!cart.length){cartItems.innerHTML='<p class="cart-empty">Keranjang masih kosong. Tambahkan mobil dari koleksi kami.</p>';}
   else{
     cartItems.innerHTML=cart.map(item=>{
