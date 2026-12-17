@@ -119,7 +119,8 @@ document.getElementById("checkoutCart").addEventListener("click",()=>{
 });
 renderCart();
 
-\nconst authModal=document.getElementById("authModal");
+
+const authModal=document.getElementById("authModal");
 const authMessage=document.getElementById("authMessage");
 let mode="login";
 function openAuth(){authMessage.textContent="";authModal.classList.remove("hidden");}
