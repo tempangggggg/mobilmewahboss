@@ -123,6 +123,8 @@ document.getElementById("checkoutCart").addEventListener("click",async()=>{
   const items=cart.map(item=>{const car=cars.find(c=>c.name===item.name);return car?{name:car.name,quantity:item.quantity,unit_price:Number(car.price.replace(/[^0-9]/g,"")),price_label:car.price}:null;}).filter(Boolean);
   const total=items.reduce((sum,item)=>sum+item.unit_price*item.quantity,0);
   const submit=document.getElementById("checkoutCart");
+  // Buka tab WhatsApp secara langsung dari klik pengguna agar tidak diblokir browser.
+  const whatsappWindow=window.open("about:blank","_blank");
   submit.disabled=true;submit.querySelector("span").textContent="MENYIMPAN PESANAN...";
   try{
     const {data:order,error}=await db.from("orders").insert({
@@ -131,9 +133,10 @@ document.getElementById("checkoutCart").addEventListener("click",async()=>{
     if(error)throw error;
     const lines=items.map(item=>"- "+item.name+" x"+item.quantity+" ("+item.price_label+")");
     const message=encodeURIComponent("Halo LUXETIME, pesanan saya sudah tercatat.\nNomor pesanan: "+order.id+"\nNama: "+name+"\nWhatsApp: "+phone+"\n"+lines.join("\n")+"\nEstimasi total: "+rupiah(total)+"\nMohon konfirmasi ketersediaan dan proses selanjutnya.");
-    window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank","noopener");
+    if(whatsappWindow)whatsappWindow.location.href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+message;
     cart=[];saveCart();orderMessage.style.color="#28734b";orderMessage.textContent="Pesanan berhasil dicatat! Detail diteruskan ke WhatsApp.";
   }catch(error){
+    if(whatsappWindow)whatsappWindow.close();
     orderMessage.style.color="#9b3e32";
     orderMessage.textContent=error.message?.includes("orders")||error.code==="42P01"?"Tabel pesanan belum disiapkan. Jalankan SQL setup di Supabase terlebih dahulu.":"Pesanan belum tersimpan: "+(error.message||"Terjadi kesalahan.");
   }finally{
