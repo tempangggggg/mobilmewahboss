@@ -110,12 +110,35 @@ cartItems.addEventListener("click",e=>{
   }
   if(remove){cart=cart.filter(row=>row.name!==remove.dataset.remove);saveCart();}
 });
-document.getElementById("checkoutCart").addEventListener("click",()=>{
+document.getElementById("checkoutCart").addEventListener("click",async()=>{
   if(!cart.length)return;
-  const lines=cart.map(item=>{const car=cars.find(c=>c.name===item.name);return car? "- "+car.name+" x"+item.quantity+" ("+car.price+")":"";}).filter(Boolean);
-  const total=cart.reduce((sum,item)=>{const car=cars.find(c=>c.name===item.name);return sum+(car?Number(car.price.replace(/[^0-9]/g,""))*item.quantity:0);},0);
-  const message=encodeURIComponent("Halo LUXETIME, saya ingin menanyakan mobil berikut:\n"+lines.join("\n")+"\nEstimasi total: "+rupiah(total)+"\nMohon informasi ketersediaan dan proses selanjutnya.");
-  window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank","noopener");
+  const orderMessage=document.getElementById("orderMessage");
+  const name=document.getElementById("orderCustomerName").value.trim();
+  const phone=document.getElementById("orderCustomerPhone").value.trim();
+  orderMessage.style.color="#9b3e32";
+  if(!name||!phone){orderMessage.textContent="Isi nama lengkap dan nomor WhatsApp terlebih dahulu.";return;}
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+  if(sessionError||!sessionData.session?.user){orderMessage.textContent="Silakan login terlebih dahulu agar pesanan bisa dicatat.";openAuth();return;}
+  const user=sessionData.session.user;
+  const items=cart.map(item=>{const car=cars.find(c=>c.name===item.name);return car?{name:car.name,quantity:item.quantity,unit_price:Number(car.price.replace(/[^0-9]/g,"")),price_label:car.price}:null;}).filter(Boolean);
+  const total=items.reduce((sum,item)=>sum+item.unit_price*item.quantity,0);
+  const submit=document.getElementById("checkoutCart");
+  submit.disabled=true;submit.querySelector("span").textContent="MENYIMPAN PESANAN...";
+  try{
+    const {data:order,error}=await db.from("orders").insert({
+      customer_id:user.id,customer_name:name,customer_email:user.email||"",customer_phone:phone,items,total
+    }).select("id").single();
+    if(error)throw error;
+    const lines=items.map(item=>"- "+item.name+" x"+item.quantity+" ("+item.price_label+")");
+    const message=encodeURIComponent("Halo LUXETIME, pesanan saya sudah tercatat.\nNomor pesanan: "+order.id+"\nNama: "+name+"\nWhatsApp: "+phone+"\n"+lines.join("\n")+"\nEstimasi total: "+rupiah(total)+"\nMohon konfirmasi ketersediaan dan proses selanjutnya.");
+    window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+message,"_blank","noopener");
+    cart=[];saveCart();orderMessage.style.color="#28734b";orderMessage.textContent="Pesanan berhasil dicatat! Detail diteruskan ke WhatsApp.";
+  }catch(error){
+    orderMessage.style.color="#9b3e32";
+    orderMessage.textContent=error.message?.includes("orders")||error.code==="42P01"?"Tabel pesanan belum disiapkan. Jalankan SQL setup di Supabase terlebih dahulu.":"Pesanan belum tersimpan: "+(error.message||"Terjadi kesalahan.");
+  }finally{
+    submit.disabled=!cart.length;submit.querySelector("span").textContent="KONFIRMASI VIA WHATSAPP";
+  }
 });
 renderCart();
 
@@ -163,6 +186,62 @@ document.getElementById("authForm").addEventListener("submit",async e=>{
   }
 });
 
+
+
+// ADMIN DASHBOARD — akses UI dibatasi, dan keamanan data tetap ditegakkan oleh RLS Supabase.
+const ADMIN_EMAIL="tempangggg@gmail.com";
+const adminOpen=document.getElementById("adminOpen");
+const adminModal=document.getElementById("adminModal");
+const adminMessage=document.getElementById("adminMessage");
+const ordersBody=document.getElementById("ordersBody");
+const orderStatuses=["Menunggu","Diproses","Selesai","Dibatalkan"];
+let currentAdmin=false;
+function renderAccount(user){
+  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email||"";
+  const userLabel=document.getElementById("authUser");
+  const loginButton=document.getElementById("loginOpen");
+  const logoutButton=document.getElementById("logoutButton");
+  userLabel.textContent=user?"Hi, "+name:"";
+  userLabel.hidden=!user;loginButton.hidden=!!user;logoutButton.hidden=!user;
+  currentAdmin=!!user&&String(user.email||"").toLowerCase()===ADMIN_EMAIL;
+  adminOpen.hidden=!currentAdmin;
+  if(!currentAdmin)adminModal.classList.add("hidden");
+}
+async function loadAdminOrders(){
+  adminMessage.style.color="#9b3e32";
+  adminMessage.textContent="Memuat data pesanan...";
+  ordersBody.innerHTML='<tr><td colspan="5">Memuat pesanan...</td></tr>';
+  const {data:orders,error}=await db.from("orders").select("*").order("created_at",{ascending:false});
+  if(error){adminMessage.textContent="Gagal memuat pesanan: "+error.message;ordersBody.innerHTML='<tr><td colspan="5">Tidak dapat memuat data.</td></tr>';return;}
+  adminMessage.textContent="";
+  const rows=orders||[];
+  document.getElementById("statOrders").textContent=rows.length;
+  document.getElementById("statPending").textContent=rows.filter(o=>o.status==="Menunggu").length;
+  document.getElementById("statRevenue").textContent=rupiah(rows.reduce((sum,o)=>sum+Number(o.total||0),0));
+  if(!rows.length){ordersBody.innerHTML='<tr><td colspan="5">Belum ada pesanan masuk.</td></tr>';return;}
+  ordersBody.innerHTML=rows.map(order=>{
+    const items=Array.isArray(order.items)?order.items:[];
+    const details=items.map(item=>'<span class="order-item-line">'+escapeHtml(item.name||"Mobil")+' × '+Number(item.quantity||1)+'</span>').join("");
+    const date=new Date(order.created_at).toLocaleString("id-ID");
+    return '<tr><td>'+escapeHtml(date)+'</td><td><strong>'+escapeHtml(order.customer_name)+'</strong><small>'+escapeHtml(order.customer_email||"")+'</small><small>'+escapeHtml(order.customer_phone)+'</small></td><td>'+details+'</td><td><strong>'+rupiah(Number(order.total||0))+'</strong></td><td><select data-order-status="'+escapeHtml(order.id)+'" aria-label="Status pesanan">'+orderStatuses.map(status=>'<option value="'+status+'" '+(order.status===status?"selected":"")+'>'+status+'</option>').join("")+'</select></td></tr>';
+  }).join("");
+}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+adminOpen.addEventListener("click",()=>{if(!currentAdmin)return;adminModal.classList.remove("hidden");loadAdminOrders();});
+function closeAdmin(){adminModal.classList.add("hidden");}
+document.getElementById("closeAdmin").addEventListener("click",closeAdmin);
+document.querySelectorAll("[data-close='admin']").forEach(el=>el.addEventListener("click",closeAdmin));
+ordersBody.addEventListener("change",async event=>{
+  const select=event.target.closest("[data-order-status]");
+  if(!select||!currentAdmin)return;
+  select.disabled=true;
+  const {error}=await db.from("orders").update({status:select.value}).eq("id",select.dataset.orderStatus);
+  select.disabled=false;
+  if(error){adminMessage.textContent="Status gagal diperbarui: "+error.message;return;}
+  adminMessage.style.color="#28734b";adminMessage.textContent="Status pesanan berhasil diperbarui.";
+  await loadAdminOrders();
+});
+
 function renderAccount(user){
   const name=user?.user_metadata?.full_name||user?.user_metadata?.name||user?.email||"";
   const userLabel=document.getElementById("authUser");
@@ -186,7 +265,7 @@ db.auth.onAuthStateChange((_event,session)=>renderAccount(session?.user||null));
 
 document.querySelectorAll("[data-close='auth']").forEach(el=>el.addEventListener("click",closeAuth));
 document.querySelectorAll("[data-close='detail']").forEach(el=>el.addEventListener("click",closeDetail));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();closeDetail();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAuth();closeDetail();closeAdmin();}});
 const menuToggle=document.getElementById("menuToggle");
 const mainNav=document.getElementById("mainNav");
 menuToggle.addEventListener("click",()=>{
