@@ -1,6 +1,6 @@
 // Supabase project configuration (publishable/anon key is intended for browser use).
-const SUPABASE_URL = "https://ryecmhooslhowtkxbzmt.supabase.co";
-const SUPABASE_KEY = "sb_publishable_f-fkye415kKxRpifhrUraQ_N4r1WSqT";
+const SUPABASE_URL = "https://njeesqoozjbqpvqytayi.supabase.co";
+const SUPABASE_KEY = "sb_publishable_SQRGzdGwTTLTfT5a-MhyaA_YRWg2LAO";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // Nomor WhatsApp resmi LUXETIME digunakan konsisten untuk semua tombol kontak.
