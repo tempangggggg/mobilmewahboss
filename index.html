@@ -20,6 +20,7 @@
       <a href="#home">Home</a><a href="#collection">Collection</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <div class="account-area">
+      <button id="cartOpen" class="cart-trigger" type="button" aria-label="Buka keranjang">🛒 <span>KERANJANG</span> <b id="cartCount">0</b></button>
       <span id="authUser" class="auth-user" hidden></span>
       <button id="loginOpen" class="button button-outline">LOGIN</button>
       <button id="logoutButton" class="button button-gold" hidden>LOGOUT</button>
@@ -73,6 +74,18 @@
   </main>
 
   <footer><a class="logo" href="#home">LUXE<span>TIME</span></a><span>© 2026 LUXETIME. ALL RIGHTS RESERVED.</span><a href="#home">BACK TO TOP ↑</a></footer>
+
+  <div class="modal hidden" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-backdrop" data-close="cart"></div>
+    <div class="cart-box">
+      <button id="closeCart" class="close" aria-label="Tutup">×</button>
+      <p class="eyebrow dark-eyebrow">YOUR SELECTION</p><h2 id="cartTitle">Keranjang Anda</h2>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary"><span>ESTIMASI TOTAL</span><strong id="cartTotal">Rp 0</strong></div>
+      <button id="checkoutCart" class="button button-gold button-full" type="button">LANJUTKAN VIA WHATSAPP ↗</button>
+      <p class="cart-note">Harga dan ketersediaan akan dikonfirmasi oleh tim LUXETIME.</p>
+    </div>
+  </div>
 
   <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <div class="modal-backdrop" data-close="auth"></div>
