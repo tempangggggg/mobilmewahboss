@@ -1,96 +1,104 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LUXETIME | Luxury Cars</title>
-    <link rel="stylesheet" href="style.css">
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b0e">
+  <meta name="description" content="LUXETIME — curated collection of exceptional luxury automobiles.">
+  <title>LUXETIME | Luxury Automobiles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-
-<header>
-    <div class="logo">LUXE<span>TIME</span></div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#collection">Collection</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+  <header class="site-header">
+    <a class="logo" href="#home" aria-label="LUXETIME home">LUXE<span>TIME</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#collection">Collection</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
-
-    <button id="loginOpen">LOGIN</button>
-</header>
-
-<section class="hero" id="home">
-    <div class="hero-content">
-        <p>WELCOME TO LUXETIME</p>
-        <h1>DRIVE THE<br><span>EXTRAORDINARY</span></h1>
-        <p>Discover the world's finest luxury automobiles.</p>
-        <a href="#collection" class="btn">EXPLORE COLLECTION</a>
+    <div class="account-area">
+      <span id="authUser" class="auth-user" hidden></span>
+      <button id="loginOpen" class="button button-outline">LOGIN</button>
+      <button id="logoutButton" class="button button-gold" hidden>LOGOUT</button>
     </div>
-</section>
+  </header>
 
-<section id="collection" class="collection">
-    <h2>OUR COLLECTION</h2>
-    <p class="subtitle">Discover exceptional automotive masterpieces.</p>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">CURATED LUXURY AUTOMOBILES</p>
+        <h1>DRIVE THE<br><span>EXTRAORDINARY.</span></h1>
+        <p class="hero-copy">A distinguished collection for those who appreciate performance, design, and timeless craftsmanship.</p>
+        <a href="#collection" class="button button-gold">EXPLORE COLLECTION <span>↗</span></a>
+      </div>
+      <div class="hero-note"><span>01 / 06</span><span>THE ART OF EXCEPTIONAL DRIVING</span></div>
+    </section>
 
-    <input type="text" id="searchInput"
-        placeholder="Cari mobil mewah...">
+    <section class="intro-strip">
+      <span>EXCLUSIVE SELECTION</span><i></i><span>PERSONAL CONCIERGE</span><i></i><span>EXCEPTIONAL EXPERIENCE</span>
+    </section>
 
-    <div class="car-grid" id="carGrid"></div>
-</section>
+    <section id="collection" class="collection section-pad">
+      <div class="section-heading">
+        <div><p class="eyebrow dark-eyebrow">THE LUXETIME EDIT</p><h2>Our Collection</h2></div>
+        <p>Discover automotive icons selected for their character, craftsmanship, and unmistakable presence.</p>
+      </div>
+      <div class="collection-tools">
+        <label class="search-wrap"><span>⌕</span><input type="search" id="searchInput" placeholder="Cari merek atau model mobil..." aria-label="Cari mobil"></label>
+        <span id="carCount" class="car-count"></span>
+      </div>
+      <div class="car-grid" id="carGrid" aria-live="polite"></div>
+    </section>
 
-<section id="about" class="about">
-    <h2>MORE THAN A CAR</h2>
-    <p>
-        LUXETIME menghadirkan koleksi mobil mewah
-        dengan kualitas premium dan pengalaman eksklusif.
-    </p>
-</section>
+    <section id="about" class="about-section">
+      <div class="about-image" role="img" aria-label="Interior mobil mewah"></div>
+      <div class="about-copy">
+        <p class="eyebrow">THE LUXETIME EXPERIENCE</p>
+        <h2>More than a car.<br><em>A statement.</em></h2>
+        <p>LUXETIME menghadirkan pilihan mobil premium untuk Anda yang menghargai detail, performa, dan pengalaman berkendara istimewa.</p>
+        <a href="#contact" class="text-link">MEET YOUR CONCIERGE ↗</a>
+      </div>
+    </section>
 
-<section id="contact" class="contact">
-    <h2>CONTACT US</h2>
-    <p>Temukan mobil impianmu bersama LUXETIME.</p>
-    <a href="https://wa.me/6283197668576" class="btn">
-        CONTACT CONCIERGE
-    </a>
-</section>
+    <section id="contact" class="contact-section section-pad">
+      <p class="eyebrow">PERSONAL CONCIERGE</p>
+      <h2>Your next chapter<br>starts here.</h2>
+      <p>Tim kami siap membantu Anda menemukan kendaraan yang tepat.</p>
+      <a class="button button-gold" href="https://wa.me/6283197668576" target="_blank" rel="noopener">CONTACT LUXETIME ↗</a>
+    </section>
+  </main>
 
-<footer>
-    © 2026 LUXETIME. ALL RIGHTS RESERVED.
-</footer>
+  <footer><a class="logo" href="#home">LUXE<span>TIME</span></a><span>© 2026 LUXETIME. ALL RIGHTS RESERVED.</span><a href="#home">BACK TO TOP ↑</a></footer>
 
-<!-- LOGIN MODAL -->
-<div class="modal hidden" id="authModal">
+  <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-backdrop" data-close="auth"></div>
     <div class="modal-box">
-        <button id="closeAuth" class="close">×</button>
-
-        <h2 id="authTitle">WELCOME BACK</h2>
-
-        <form id="authForm">
-            <input type="email" id="authEmail"
-                placeholder="Email" required>
-
-            <input type="password" id="authPassword"
-                placeholder="Password" required minlength="6">
-
-            <button type="submit" id="authSubmit">
-                LOGIN
-            </button>
-        </form>
-
-        <p id="authMessage"></p>
-
-        <p id="authSwitch">
-            Belum punya akun?
-            <button id="switchAuth" type="button">Daftar</button>
-        </p>
+      <button id="closeAuth" class="close" aria-label="Tutup">×</button>
+      <p class="eyebrow dark-eyebrow">WELCOME TO LUXETIME</p>
+      <h2 id="authTitle">Welcome back.</h2>
+      <p class="modal-intro" id="authIntro">Masuk untuk melanjutkan pengalaman Anda.</p>
+      <form id="authForm">
+        <label for="authEmail">Email</label><input type="email" id="authEmail" placeholder="nama@email.com" autocomplete="email" required>
+        <label for="authPassword">Password</label><input type="password" id="authPassword" placeholder="Minimal 6 karakter" autocomplete="current-password" minlength="6" required>
+        <button type="submit" id="authSubmit" class="button button-gold button-full">LOGIN</button>
+      </form>
+      <p id="authMessage" role="status" aria-live="polite"></p>
+      <p class="auth-switch" id="authSwitch">Belum punya akun? <button id="switchAuth" type="button">Daftar sekarang</button></p>
     </div>
-</div>
+  </div>
 
-<script src="script.js"></script>
+  <div class="modal hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close="detail"></div>
+    <div class="detail-box">
+      <button id="closeDetail" class="close" aria-label="Tutup">×</button>
+      <img id="detailImage" src="" alt="">
+      <div class="detail-copy"><p class="eyebrow dark-eyebrow">LUXETIME SELECTION</p><h2 id="detailTitle"></h2><p id="detailPrice" class="detail-price"></p><p id="detailDescription"></p><a id="detailBuy" class="button button-gold" href="#" target="_blank" rel="noopener">TANYAKAN MOBIL INI ↗</a></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>
